@@ -84,8 +84,8 @@ export class ExternalApiNeedsRemoteCacheRule implements Rule {
       ].join('\n'),
       location: {
         file: context.filename,
-        line: cacheDirectiveNode.loc?.start?.line || 0,
-        column: cacheDirectiveNode.loc?.start?.column || 0,
+        line: context.getLineNumber?.(cacheDirectiveNode) || 0,
+        column: 0,
       },
       autoFixable: true,
       fix: () => '"use cache: remote"',

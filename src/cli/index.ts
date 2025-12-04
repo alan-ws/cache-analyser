@@ -9,7 +9,7 @@ import { Reporter } from './reporter'
 const program = new Command()
 
 program
-  .name('next-cache-analyzer')
+  .name('cache-analyser')
   .description('Static analyzer for Next.js cache directives')
   .version('0.1.0')
 

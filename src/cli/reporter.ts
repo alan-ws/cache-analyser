@@ -85,18 +85,12 @@ export class Reporter {
     line: number,
     column: number
   ): string {
-    // Format: file:///path/to/file.ts:line:column
-    // Most terminals recognize this format and make it clickable
+    // Simple format that most terminals recognize
     const location = `${file}:${line}:${column}`
 
-    // Use ANSI escape codes for hyperlink (OSC 8)
-    // Format: \x1b]8;;file:///path\x1b\\text\x1b]8;;\x1b\\
-    const fileUrl = `file://${file}`
-
-    // Create hyperlink using OSC 8 (supported by modern terminals)
-    const hyperlink = `\x1b]8;;${fileUrl}\x1b\\${chalk.cyan.underline(location)}\x1b]8;;\x1b\\`
-
-    return hyperlink
+    // Just return cyan underlined text - terminals will make it clickable automatically
+    // This works better than OSC 8 which has compatibility issues
+    return chalk.cyan.underline(location)
   }
 
   /**

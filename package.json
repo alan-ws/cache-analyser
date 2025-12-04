@@ -13,7 +13,7 @@
     }
   },
   "bin": {
-    "next-cache-analyzer": "./dist/cli/index.js"
+    "cache-analyser": "./dist/cli/index.js"
   },
   "files": [
     "dist",
@@ -59,12 +59,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lliam-nan/cache-analyser.git"
+    "url": "https://github.com/alan-ws/cache-analyser.git"
   },
   "bugs": {
-    "url": "https://github.com/lliam-nan/cache-analyser/issues"
+    "url": "https://github.com/alan-ws/cache-analyser/issues"
   },
-  "homepage": "https://github.com/lliam-nan/cache-analyser#readme",
+  "homepage": "https://github.com/alan-ws/cache-analyser#readme",
   "engines": {
     "node": ">=18.0.0"
   },

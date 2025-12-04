@@ -12,9 +12,9 @@ Static analyzer for Next.js cache directives - catch cache anti-patterns before 
 ## Installation
 
 ```bash
-npm install @next/cache-analyzer --save-dev
+npm install @lliam.nan/cache-analyser --save-dev
 # or
-pnpm add -D @next/cache-analyzer
+pnpm add -D @lliam.nan/cache-analyser
 ```
 
 ## Usage
@@ -23,25 +23,25 @@ pnpm add -D @next/cache-analyzer
 
 ```bash
 # Analyze all files in app directory
-npx next-cache-analyzer analyze
+npx cache-analyser analyze
 
 # Analyze specific pattern
-npx next-cache-analyzer analyze "app/**/*.tsx"
+npx cache-analyser analyze "app/**/*.tsx"
 
 # Output JSON
-npx next-cache-analyzer analyze --output json
+npx cache-analyser analyze --output json
 
 # Auto-fix issues
-npx next-cache-analyzer analyze --fix
+npx cache-analyser analyze --fix
 
 # Fail CI on errors
-npx next-cache-analyzer analyze --strict
+npx cache-analyser analyze --strict
 ```
 
 ### Programmatic
 
 ```typescript
-import { CacheAnalyzer } from '@next/cache-analyzer'
+import { CacheAnalyzer } from '@lliam.nan/cache-analyser'
 
 const analyzer = new CacheAnalyzer()
 const results = analyzer.analyzeFile('app/page.tsx')
@@ -171,7 +171,7 @@ jobs:
         with:
           node-version: 18
       - run: npm install
-      - run: npx next-cache-analyzer analyze --strict
+      - run: npx cache-analyser analyze --strict
 ```
 
 ### Pre-commit Hook
@@ -180,7 +180,7 @@ jobs:
 {
   "husky": {
     "hooks": {
-      "pre-commit": "next-cache-analyzer analyze --strict"
+      "pre-commit": "cache-analyser analyze --strict"
     }
   }
 }
