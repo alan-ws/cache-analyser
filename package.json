@@ -1,0 +1,74 @@
+{
+  "name": "@lliam.nan/cache-analyser",
+  "version": "0.1.0",
+  "description": "Static analyzer for Next.js cache directives - catch cache anti-patterns before production",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "bin": {
+    "next-cache-analyzer": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup src/cli/index.ts src/index.ts --format esm,cjs --dts --clean",
+    "dev": "tsup src/cli/index.ts --format esm --watch",
+    "test": "vitest",
+    "lint": "eslint src",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "oxc-parser": "^0.101.0",
+    "chalk": "^5.3.0",
+    "commander": "^11.1.0",
+    "glob": "^10.3.0",
+    "ora": "^7.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  },
+  "keywords": [
+    "nextjs",
+    "next.js",
+    "cache",
+    "analyzer",
+    "analyser",
+    "linter",
+    "lint",
+    "static-analysis",
+    "oxc",
+    "use cache",
+    "cache components",
+    "vercel",
+    "react",
+    "server-components"
+  ],
+  "author": "Alan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lliam-nan/cache-analyser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lliam-nan/cache-analyser/issues"
+  },
+  "homepage": "https://github.com/lliam-nan/cache-analyser#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
