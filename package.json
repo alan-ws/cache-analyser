@@ -1,6 +1,6 @@
 {
   "name": "@lliam.nan/cache-analyser",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "description": "Static analyzer for Next.js cache directives - catch cache anti-patterns before production",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -10,7 +10,18 @@
       "types": "./dist/index.d.ts",
       "require": "./dist/index.js",
       "import": "./dist/index.mjs"
-    }
+    },
+    "./runtime": {
+      "types": "./dist/runtime/index.d.ts",
+      "require": "./dist/runtime/index.js",
+      "import": "./dist/runtime/index.mjs"
+    },
+    "./plugin": {
+      "types": "./dist/plugin/index.d.ts",
+      "require": "./dist/plugin/index.js",
+      "import": "./dist/plugin/index.mjs"
+    },
+    "./turbopack-loader": "./dist/plugin/turbopack-loader.js"
   },
   "bin": {
     "cache-analyser": "./dist/cli/index.js"
@@ -20,8 +31,8 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsup src/cli/index.ts src/index.ts --format esm,cjs --dts --clean",
-    "dev": "tsup src/cli/index.ts --format esm --watch",
+    "build": "tsup src/cli/index.ts src/index.ts src/runtime/index.ts src/runtime/transformer.ts src/plugin/index.ts --format esm,cjs --dts --clean && cp src/plugin/turbopack-loader.js dist/plugin/",
+    "dev": "tsup src/cli/index.ts src/index.ts src/runtime/index.ts src/plugin/index.ts --format esm,cjs --dts --watch",
     "test": "vitest",
     "lint": "eslint src",
     "prepublishOnly": "pnpm build"
